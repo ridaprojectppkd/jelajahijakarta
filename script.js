@@ -43,7 +43,7 @@ const add = (t, theme, html, init) => P.push({ t, theme, html, init });
 const kartu = (h, b) => `<div class="card">${h ? `<h3>${h}</h3>` : ''}${b}</div>`;
 const judul = (t, s) => `<h1 class="title">${t}</h1>${s ? `<p style="text-align:center;margin:0">${s}</p>` : ''}`;
 
-add('Beranda', 'monas', `<div class="hero"><span class="badge">Pembelajaran Membaca Pemahaman</span><h1 class="title" style="font-size:42px">EXPLORASI JAKARTA</h1><span class="emo">🗼</span><p>Teks deskripsi berbasis model multiliterasi dengan Augmented Reality untuk murid kelas VII SMP.</p><button class="btn primary" data-go="1">Mulai Belajar</button></div>`);
+add('Beranda', 'monas', `<div class="hero"><span class="badge">Pembelajaran Membaca Pemahaman</span><h1 class="title" style="font-size:42px">EKSPLORASI JAKARTA</h1><span class="emo">🗼</span><h2>Jelajahi Keindahan Jakarta melalui Membaca!</h2><p>Siap menjadi penjelajah cerdas? Mari mengenal berbagai tempat menarik di Jakarta melalui teks deskripsi, gambar, dan pengalaman Augmented Reality (AR).</p><p>Amati, baca, temukan informasi, dan ungkap keunikan setiap tempat yang kamu jelajahi!</p><button class="btn primary" data-go="1">MULAI PETUALANGAN</button></div>`);
 add('Profil Pengembang', 'monas', judul('Profil Pengembang', 'Kenali orang-orang di balik media pembelajaran ini.') + `<div class="profile-grid">${[
   ['img/1.png', 'Monica Syafitri, S.Pd.', 'Pengembang', 'NIM. 1214826015'],
   ['img/2.png', 'N. Lia Marliana, S.Pd., M.Phil. (Ling.)', 'Dosen Pembimbing', 'NIP. 197503292001122001'],
@@ -55,25 +55,68 @@ add('Petunjuk', 'monas', judul('Petunjuk Belajar') + `<div class="grid2">${[['�
 
 Object.entries(U).forEach(([k, u]) => {
   add(u.unit + ' – ' + u.judul, u.theme, `<div class="hero"><span class="badge">${u.unit}</span><h1 class="title">${u.judul}</h1><h3 style="text-align:center">${u.lokasi}</h3><span class="emo">${u.emo}</span></div>`);
-  if (k === 'monas') add('Pertanyaan Pemantik', 'monas', kartu('Ayo Memulai', '<p>Pernahkah kalian mengunjungi tempat wisata di Jakarta? Jakarta memiliki berbagai tempat menarik yang dapat dikunjungi bersama keluarga, teman, maupun rombongan sekolah. Ada tempat wisata bersejarah, taman rekreasi, museum, hingga kawasan pantai.</p><p>Ketika mengunjungi suatu tempat, kita dapat mengamati bentuk bangunan, warna, suasana, lingkungan, serta berbagai kegiatan yang dilakukan pengunjung. Pengalaman tersebut dapat diceritakan melalui teks deskripsi.</p>') + kartu('Pertanyaan Pemantik', '<ul><li>Tempat wisata apa saja yang kalian ketahui di Jakarta?</li><li>Apa yang membuat suatu tempat wisata menarik untuk dikunjungi?</li><li>Informasi apa saja yang perlu disampaikan ketika menggambarkan suatu tempat?</li><li>Bagaimana cara membuat pembaca seolah-olah dapat membayangkan tempat yang kita ceritakan?</li></ul>'));
+  if (k === 'monas') add('Pertanyaan Pemantik', 'monas',
+    kartu('AYO MEMULAI PETUALANGAN!', `
+      <p>Pernahkah kamu mengunjungi tempat wisata di Jakarta? Coba ingat kembali pengalamanmu ketika berada di tempat tersebut!</p>
+      <p>Jakarta memiliki banyak tempat menarik, mulai dari bangunan bersejarah, museum, taman rekreasi, hingga kawasan pantai.</p>
+      <p>Ketika mengunjungi suatu tempat, pernahkah kamu memperhatikan bentuk bangunan, warna, suasana, atau aktivitas orang-orang di sekitarnya?</p>
+      <p>Nah, berbagai hal yang kamu amati tersebut dapat diceritakan melalui teks deskripsi.</p>
+      <p>Sekarang, bersiaplah menjelajahi Jakarta dan temukan bagaimana sebuah teks dapat membuat pembaca seolah-olah melihat langsung tempat yang diceritakan!</p>
+    `) +
+    kartu('AYO BERPIKIR KRITIS!', `
+      <ul>
+        <li>Jika kamu menjadi pemandu wisata di Jakarta, tempat wisata apa yang akan kamu perkenalkan kepada pengunjung? Mengapa memilih tempat tersebut?</li>
+        <li>Apakah tempat wisata yang indah secara visual selalu memiliki nilai sejarah atau budaya? Jelaskan pendapatmu!</li>
+        <li>Menurutmu, informasi apa yang paling penting agar seseorang dapat mengenali suatu tempat meskipun belum pernah mengunjunginya?</li>
+        <li>Bagaimana pemilihan kata dalam teks deskripsi dapat memengaruhi imajinasi pembaca?</li>
+        <li>Apakah gambar saja sudah cukup untuk menggambarkan suatu tempat? Mengapa teks deskripsi tetap diperlukan?</li>
+      </ul>
+    `)
+  );
   add('Kosakata: ' + u.lokasi, u.theme, judul('Mengenal Kosakata', 'Ketuk kartu untuk melihat maknanya.') + `<div class="grid2" style="margin-top:12px">${u.kata.map(([a, b]) => `<button class="flip"><div><span class="f">${a}</span><span class="b">${b}</span></div></button>`).join('')}</div>`, flipInit);
   add('Baca: ' + u.lokasi, u.theme, `<span class="badge">Membaca teks deskripsi</span><h2 class="title" style="text-align:left;font-size:24px">${u.lokasi}</h2>` + kartu('', (TEKS[k] || u.teks).map(p => fmt(p, u)).join('') + '<p style="font-size:12px;opacity:.7">💡 Ketuk kata bertanda kuning untuk melihat artinya.</p>') + '<div class="tip" id="tip"></div>', () => tipInit(u));
-  add('Kuis: ' + u.lokasi, u.theme, judul('Ayo Memahami!') + kartu('Kuis tentang ' + u.lokasi, quizHTML(QUIZ[k] || u.quiz)) + `<div class="score" id="score"></div>`, () => quizInit((QUIZ[k] || u.quiz).length));
-  if (k === 'monas') add('Rangkuman Monas', 'monas', judul('Rangkuman Unit Monas', 'Ingat kembali hal-hal penting dari pembelajaran Monas.') + `<div class="monas-recap">${[
+  add('Kuis: ' + u.lokasi, u.theme,
+    judul(k === 'monas' ? 'AYO UJI PEMAHAMANMU!' : 'Ayo Memahami!') +
+    (k === 'monas' ? kartu('', `
+      <p>Setelah membaca teks tentang Monumen Nasional, jawablah pertanyaan berikut!</p>
+      <ol>
+        <li>Apa objek utama yang dibahas dalam teks?</li>
+        <li>Di mana lokasi Monumen Nasional?</li>
+        <li>Mengapa Monumen Nasional menjadi salah satu ikon penting bagi masyarakat Jakarta?</li>
+        <li>Informasi apa dalam teks yang menunjukkan keunikan bangunan Monas?</li>
+        <li>Menurutmu, apakah informasi yang disampaikan dalam teks sudah cukup untuk membuat pembaca membayangkan bentuk Monas? Jelaskan alasanmu!</li>
+        <li>Jika kamu diminta menambahkan satu informasi untuk melengkapi teks tersebut, informasi apa yang akan kamu tambahkan? Mengapa?</li>
+      </ol>
+    `) : '') +
+    kartu('Kuis tentang ' + u.lokasi, quizHTML(QUIZ[k] || u.quiz)) +
+    `<div class="score" id="score"></div>`,
+    () => quizInit((QUIZ[k] || u.quiz).length)
+  );
+  if (k === 'monas') add('Rangkuman Monas', 'monas', judul('RANGKUMAN UNIT 1: MONAS', 'Setelah menjelajahi materi, mari ingat kembali hal-hal penting berikut!') + `<div class="monas-recap">${[
     ['📝', 'Teks deskripsi merupakan teks yang menggambarkan objek secara terperinci.'],
     ['🏞️', 'Objek dalam teks deskripsi dapat berupa tempat wisata, bangunan, benda, atau suasana.'],
     ['📍', 'Teks deskripsi memuat informasi mengenai lokasi, bentuk, ciri-ciri, dan keunikan objek.'],
-    ['🗼', 'Monumen Nasional merupakan salah satu ikon wisata dan sejarah di Jakarta.'],
-    ['📱', 'Informasi dalam teks dapat dipahami lebih lengkap melalui pengamatan gambar, peta, video, dan media AR.']
-  ].map(([icon, text], i) => `<article class="monas-recap-item"><span class="monas-recap-number">${String(i + 1).padStart(2, '0')}</span><span class="monas-recap-icon">${icon}</span><p>${text}</p></article>`).join('')}</div><div class="monas-recap-note">💡 Kamu sudah menyelesaikan Unit Monas. Lanjutkan perjalanan belajar ke objek wisata Jakarta lainnya!</div>`);
+    ['🗼', 'Monumen Nasional merupakan salah satu ikon wisata dan sejarah di Jakarta.']
+  ].map(([icon, text], i) => `<article class="monas-recap-item"><span class="monas-recap-number">${String(i + 1).padStart(2, '0')}</span><span class="monas-recap-icon">${icon}</span><p>${text}</p></article>`).join('')}</div>` +
+    kartu('', '<p>Informasi dalam teks dapat dipahami lebih lengkap melalui pengamatan gambar, peta, video, dan media AR.</p>') +
+    kartu('Coba Ingat Kembali!', `
+      <ul>
+        <li>Informasi apa yang paling mudah kamu temukan dalam teks?</li>
+        <li>Informasi apa yang membutuhkan pemahaman lebih mendalam?</li>
+        <li>Bagaimana cara menghubungkan informasi dalam teks dengan visual AR?</li>
+      </ul>
+    `) +
+    `<div class="monas-recap-note">💡 Kamu sudah menyelesaikan Unit Monas. Lanjutkan perjalanan belajar ke objek wisata Jakarta lainnya!</div>`);
   if (k === 'monas') add(
     'Augmented Reality Monas',
     'monas',
-    judul('Jelajahi Monumen Nasional', 'Kenali ikon kebanggaan Jakarta melalui pengalaman Augmented Reality.') +
+    judul('MENGENAL MONUMEN NASIONAL (MONAS)') +
 
     kartu('Mengenal Monumen Nasional (Monas)', `
-    <p>Monumen Nasional merupakan salah satu ikon Kota Jakarta yang menjadi simbol perjuangan bangsa Indonesia. Bangunan ini memiliki tinggi 132 meter dengan lidah api berlapis emas pada bagian puncaknya.</p>
+    <p>Pernahkah kamu melihat Monumen Nasional secara langsung?</p>
+    <p>Monumen Nasional atau Monas merupakan salah satu ikon Kota Jakarta yang menjadi simbol perjuangan bangsa Indonesia. Bangunan ini memiliki tinggi 132 meter dan bagian puncaknya dihiasi lidah api berlapis emas.</p>
     <p>Monas terletak di kawasan Medan Merdeka, Jakarta Pusat.</p>
+    <p>Sekarang, coba amati objek Monas melalui fitur Augmented Reality (AR) yang tersedia!</p>
   `) +
 
     kartu('Petunjuk Eksplorasi AR', `
@@ -95,6 +138,15 @@ Object.entries(U).forEach(([k, u]) => {
     </div>
     <p class="ar-embed-hint">📱 Putar dan amati model Monas dari berbagai arah.</p>
   </div>` +
+
+    kartu('AYO EKSPLORASI!', `
+      <ul>
+        <li>Bagian apa yang pertama kali menarik perhatianmu ketika mengamati objek Monas?</li>
+        <li>Apa keunikan bentuk bangunan Monas berdasarkan pengamatanmu?</li>
+        <li>Apakah tampilan AR memberikan informasi yang sama dengan teks yang telah kamu baca?</li>
+        <li>Bagaimana tampilan visual AR membantumu memahami deskripsi Monas?</li>
+      </ul>
+    `) +
 
     kartu('Yuk, Tulis Hasil Pengamatanmu!', `
     <p>Bagaimana bentuk Monas yang kamu lihat? Jelaskan bagian-bagian bangunan, warna, dan ciri khasnya.</p>

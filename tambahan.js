@@ -74,18 +74,19 @@
   pages.push(activityPage(
     "Pertanyaan Pemantik: Mengenal Monas",
     "monas",
-    heading("Sebelum Menjelajahi Monas!", "Ayo pikirkan dan jawab pertanyaan berikut.") +
-    card("Ayo Mulai!", `
-    <p>Pernahkah kamu melihat Monumen Nasional atau Monas?</p>
-    ${input("1. Apa yang kamu ketahui tentang Monas?", "pm1")}
-    ${input("2. Bagaimana kamu membayangkan bentuk dan suasana Monas?", "pm2")}
-    ${input("3. Informasi apa yang ingin kamu ketahui tentang Monas?", "pm3")}
+    heading("SEBELUM MENJELAJAHI MONAS!", "Sebelum membaca teks dan mengamati objek melalui AR, coba gunakan pengetahuan awalmu!") +
+    card("", `
+    ${input("Apa yang sudah kamu ketahui tentang Monas? Tuliskan informasi yang pernah kamu dengar atau baca!", "pm1")}
+    ${input("Berdasarkan pengetahuanmu, bagaimana bentuk dan suasana lingkungan di sekitar Monas?", "pm2")}
+    ${input("Menurutmu, apa alasan Monas menjadi salah satu ikon Kota Jakarta?", "pm3")}
+    ${input("Informasi apa yang belum kamu ketahui tentang Monas dan ingin kamu temukan melalui kegiatan membaca?", "pm4")}
+    ${input("Jika kamu menemukan informasi yang berbeda antara pengetahuan awal dan teks bacaan, bagaimana kamu akan menyikapinya?", "pm5")}
     <button class="extra-action" id="pemantikSave">Simpan jawaban</button>
     <div class="extra-result" id="pemantikResult"></div>
   `),
     () => {
       document.getElementById("pemantikSave")?.addEventListener("click", () => {
-        const keys = ["pm1", "pm2", "pm3"];
+        const keys = ["pm1", "pm2", "pm3", "pm4", "pm5"];
         const result = keys.map((key, i) =>
           `${i + 1}. ${document.querySelector(`[data-field="${key}"]`)?.value || "-"}`
         );
@@ -97,16 +98,23 @@
   ));
   pages.push(activityPage(
     "Materi: Mengenal Teks Deskripsi", "monas",
-    heading("Mengenal Teks Deskripsi", "Unit 1 • Monumen Nasional") +
-    card("Apa itu teks deskripsi?", `
-      <p>Teks deskripsi adalah teks yang menggambarkan suatu objek secara terperinci sehingga pembaca seolah-olah dapat melihat, mendengar, atau merasakan objek yang dijelaskan.</p>
+    heading("APA ITU TEKS DESKRIPSI?", "Unit 1 • Monumen Nasional") +
+    card("", `
+      <p>Bayangkan kamu sedang menceritakan sebuah tempat kepada temanmu yang belum pernah mengunjunginya. Bagaimana caramu membuat temanmu dapat membayangkan tempat tersebut?</p>
+      <p>Nah, teks deskripsi merupakan teks yang menggambarkan suatu objek secara terperinci sehingga pembaca seolah-olah dapat melihat, mendengar, atau merasakan objek yang dijelaskan.</p>
       <p>Objek yang dideskripsikan dapat berupa tempat wisata, bangunan, benda, lingkungan alam, maupun suasana.</p>`) +
-    `<div class="extra-grid">
-      <div class="extra-tile"><b>📍 Identitas objek</b>Nama dan lokasi objek yang dibahas.</div>
-      <div class="extra-tile"><b>👀 Ciri-ciri</b>Bentuk, ukuran, warna, bagian, dan keadaan objek.</div>
-      <div class="extra-tile"><b>🌿 Suasana</b>Kondisi lingkungan dan kesan yang ditimbulkan.</div>
-      <div class="extra-tile"><b>⭐ Keunikan</b>Hal khusus yang membedakan objek dari tempat lain.</div>
+    `<h3>Kenali Unsur Teks Deskripsi!</h3><div class="extra-grid">
+      <div class="extra-tile"><b>Identitas objek</b>Nama dan lokasi objek yang dibahas.</div>
+      <div class="extra-tile"><b>Ciri-ciri objek</b>Bentuk, warna, ukuran, dan karakteristik objek.</div>
+      <div class="extra-tile"><b>Rincian objek</b>Bagian-bagian atau keadaan objek yang dijelaskan.</div>
+      <div class="extra-tile"><b>Kesan</b>Gambaran atau pengalaman yang ditimbulkan oleh objek.</div>
     </div>` +
+    card("AYO BERPIKIR!", `
+      <ul>
+        <li>Mengapa teks deskripsi perlu menjelaskan objek secara terperinci?</li>
+        <li>Apa yang terjadi jika sebuah teks hanya menyebutkan nama objek tanpa menjelaskan ciri-cirinya?</li>
+        <li>Bagaimana penggunaan kata-kata yang tepat dapat membantu pembaca membayangkan objek?</li>
+      </ul>`) +
     card("Ciri-ciri teks deskripsi", `
       <ol>
         <li>Menggambarkan objek secara jelas dan terperinci.</li>
@@ -381,11 +389,12 @@
   /* REFLEKSI PER UNIT */
   const reflections = [
     ["Refleksi Unit 1 – Monas", "monas", [
-      "Saya dapat menjelaskan pengertian teks deskripsi.",
-      "Saya dapat menyebutkan ciri-ciri teks deskripsi.",
-      "Saya dapat menemukan informasi penting dalam bacaan tentang Monas.",
-      "Saya dapat menjelaskan ciri-ciri Monas berdasarkan teks.",
-      "Saya dapat menghubungkan informasi tertulis dengan gambar atau AR."
+      "Saya dapat menjelaskan pengertian dan ciri-ciri teks deskripsi.",
+      "Saya dapat menemukan informasi penting dalam teks.",
+      "Saya dapat membedakan informasi utama dan informasi pendukung.",
+      "Saya dapat menyimpulkan isi teks berdasarkan informasi yang ditemukan.",
+      "Saya dapat membandingkan informasi tertulis dengan tampilan visual AR.",
+      "Saya dapat memberikan alasan berdasarkan informasi yang terdapat dalam bacaan."
     ]],
     ["Refleksi Unit 2 – Kota Tua dan TMII", "tua", [
       "Saya dapat menemukan informasi tersurat dalam teks.",
@@ -412,12 +421,15 @@
 
   reflections.forEach(([title, theme, items], idx) => {
     pages.push(activityPage(title, theme,
-      heading(title, "Centang pernyataan sesuai kemampuanmu setelah menyelesaikan unit.") +
-      card("Cek pemahaman diri", items.map((x, i) => `
+      heading(idx === 0 ? "REFLEKSI UNIT 1 – MONAS" : title, idx === 0
+        ? "Setelah menyelesaikan pembelajaran, mari evaluasi pemahamanmu!"
+        : "Centang pernyataan sesuai kemampuanmu setelah menyelesaikan unit.") +
+      card(idx === 0 ? "Centang pernyataan yang sesuai dengan kemampuanmu." : "Cek pemahaman diri", items.map((x, i) => `
         <label class="extra-check"><input type="checkbox" data-reflect="${idx}-${i}"><span>${x}</span></label>`).join("") +
         `<div class="extra-progress"><i id="reflectBar${idx}"></i></div>
          <p id="reflectText${idx}">0 dari ${items.length} kemampuan tercapai.</p>
-         <div class="extra-result" id="reflectMessage${idx}"></div>`)
+         <div class="extra-result" id="reflectMessage${idx}"></div>` +
+         (idx === 0 ? `<h3>Pertanyaan Reflektif:</h3><p>Apa hal paling menarik yang kamu pelajari dari kegiatan membaca dan eksplorasi Monas? Jelaskan!</p>` : ""))
       , () => {
         const checks = [...document.querySelectorAll(`[data-reflect^="${idx}-"]`)];
         const update = () => {
