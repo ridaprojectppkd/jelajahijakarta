@@ -1,0 +1,2 @@
+@import url('../guru.css');
+.rubric-table td:first-child { width:70px; text-align:center; font-weight:800; }

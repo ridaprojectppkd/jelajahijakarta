@@ -1,0 +1,4 @@
+@import url('../guru.css');
+.term-list { display:grid; gap:10px; }
+.term-list dt { color:var(--primary); font-weight:800; }
+.term-list dd { margin:0 0 8px; }

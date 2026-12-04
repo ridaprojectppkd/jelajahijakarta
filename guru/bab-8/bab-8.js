@@ -1,0 +1,1 @@
+document.querySelector('[data-reflection-form]')?.addEventListener('submit', event => { event.preventDefault(); document.querySelector('[data-saved-note]').textContent = 'Refleksi tersimpan di halaman ini selama halaman tetap terbuka.'; });

@@ -1,0 +1,1 @@
+document.querySelector('[data-score-form]')?.addEventListener('submit', event => { event.preventDefault(); const score = Math.min(20, Math.max(0, Number(document.querySelector('[name=score]').value) || 0)); document.querySelector('[data-score-result]').textContent = `Nilai: ${(score / 20 * 100).toFixed(0)}`; });

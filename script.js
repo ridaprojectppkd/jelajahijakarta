@@ -49,6 +49,27 @@ add('Profil Pengembang', 'monas', judul('Profil Pengembang', 'Kenali orang-orang
   ['img/2.png', 'N. Lia Marliana, S.Pd., M.Phil. (Ling.)', 'Dosen Pembimbing', 'NIP. 197503292001122001'],
   ['img/3.png', 'Dr. Edi Puryanto, S.Pd., M.Pd.', 'Dosen Pembimbing', 'NIP. 197203052006041002']
 ].map(([photo, name, role, id]) => `<article class="profile-card"><div class="profile-photo"><img class="profile-image" src="${photo}" alt="Foto ${name}" loading="lazy"></div><div class="profile-info"><span class="profile-role">${role}</span><h2>${name}</h2><p class="profile-id">${id}</p></div></article>`).join('')}</div>`);
+add('Pilih Mode Pembelajaran', 'monas', `<section class="mode-page">
+  <div class="mode-intro">
+    <span class="badge">Eksplorasi Jakarta</span>
+    <h1 class="title">Pilih Mode Pembelajaran</h1>
+    <p>Selamat datang di Explorasi Jakarta! Pilih pengalaman belajar sesuai dengan peranmu.</p>
+  </div>
+  <div class="mode-grid">
+    <article class="mode-card mode-student">
+      <div class="mode-illustration" aria-hidden="true">🎒📖</div>
+      <h2>Mode Murid</h2>
+      <p>Jelajahi Jakarta, temukan informasi menarik, pelajari teks deskripsi, dan uji pemahamanmu melalui pengalaman belajar interaktif.</p>
+      <button class="btn primary" data-go="0">Mulai Belajar</button>
+    </article>
+    <article class="mode-card mode-teacher">
+      <div class="mode-illustration" aria-hidden="true">👩‍🏫💻</div>
+      <h2>Mode Guru</h2>
+      <p>Temukan panduan mengajar, strategi pembelajaran multiliterasi, pemanfaatan Augmented Reality, serta perangkat penilaian membaca pemahaman.</p>
+      <a class="btn primary" href="guru/guru.html">Buka Panduan Guru</a>
+    </article>
+  </div>
+</section>`);
 add('Peta Belajar', 'monas', judul('Roadmap Daftar Isi', 'Ketuk untuk melompat ke bagian mana pun.') + '<ul class="road" id="roadList"></ul>', roadInit);
 add('Tujuan Belajar', 'monas', judul('Capaian & Tujuan') + `<div class="tabs" id="tabs"><button class="on" data-t="0">Pendahuluan</button><button data-t="1">Capaian</button><button data-t="2">Tujuan</button></div><div id="tabBody"></div>`, tabInit);
 add('Petunjuk', 'monas', judul('Petunjuk Belajar') + `<div class="grid2">${[['📖', 'Bacalah materi pembelajaran secara berurutan.'], ['🌏', 'Pilih menu Eksplorasi Keberagaman Wisata Indonesia.'], ['📱', 'Pelajari informasi dan amati objek Augmented Reality (AR).'], ['✏️', 'Kerjakan latihan sesuai dengan materi.'], ['📝', 'Tuliskan hasil membaca pada menu Ruang Menulis.'], ['✅', 'Periksa kembali hasil tulisan.']].map(([e, t]) => `<div class="tile"><b>${e}</b>${t}</div>`).join('')}</div>`);

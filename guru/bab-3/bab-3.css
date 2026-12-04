@@ -1,0 +1,3 @@
+@import url('../guru.css');
+.object-map { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; }
+.object-map div { padding:13px; border-radius:14px; background:#eaf5f6; font-weight:600; }
