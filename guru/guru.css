@@ -1,18 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap');
 
-:root { --ink:#1f2a44; --muted:#667085; --paper:#fffdf6; --sky:#eaf6ff; --primary:#2f7d6b; --accent:#f28c28; --line:#dce5ef; --shadow:0 10px 28px #14233d18; }
+:root { --ink:#1f2a44; --muted:#667085; --paper:#ffffff; --sky:#ffffff; --primary:#f28c28; --accent:#f28c28; --line:#e8eaf0; --shadow:0 10px 28px #1f2a4412; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { margin:0; color:var(--ink); background:linear-gradient(135deg,#e9f7ff,#fff8e8); font:400 16px/1.65 Nunito,system-ui,sans-serif; }
+body { margin:0; color:var(--ink); background:#ffffff; font:400 16px/1.65 Nunito,system-ui,sans-serif; }
 button, input, textarea, select { font:inherit; }
 .guru-shell { min-height:100vh; display:grid; grid-template-columns:270px 1fr; }
-.guru-sidebar { position:sticky; top:0; height:100vh; overflow:auto; padding:22px 16px; background:#14233d; color:#fff; }
+.guru-sidebar { position:sticky; top:0; height:100vh; overflow:auto; padding:22px 16px; background:#f28c28; color:#fff; }
 .guru-brand { display:block; margin:0 8px 24px; color:#fff; font-size:22px; font-weight:800; text-decoration:none; line-height:1.2; }
-.guru-brand small { display:block; margin-top:5px; color:#b8d9ea; font-size:12px; font-weight:600; }
+.guru-brand small { display:block; margin-top:5px; color:#fff3e5; font-size:12px; font-weight:700; }
 .guru-nav { display:grid; gap:5px; }
-.guru-nav a { display:block; padding:9px 11px; border-radius:11px; color:#dbe9f2; text-decoration:none; font-size:14px; font-weight:600; }
-.guru-nav a:hover, .guru-nav a.active { background:#ffffff1c; color:#fff; }
-.guru-nav .nav-back { margin-top:14px; color:#ffd98a; }
+.guru-nav a { display:block; padding:9px 11px; border-radius:11px; color:#fffaf5; text-decoration:none; font-size:14px; font-weight:700; }
+.guru-nav a:hover, .guru-nav a.active { background:#d96f0b; color:#fff; }
+.guru-nav .nav-back { margin-top:14px; color:#fff; background:#d96f0b; }
 .guru-main { min-width:0; padding:30px clamp(18px,4vw,54px); }
 .guru-mobile-toggle { display:none; }
 .guru-header { margin-bottom:24px; }
@@ -54,4 +54,65 @@ h3 { font-size:20px; }
 .check-row input { width:19px; height:19px; margin-top:4px; accent-color:var(--primary); }
 .calc-result { margin-top:14px; color:var(--primary); font-size:20px; font-weight:800; }
 .footer-note { margin-top:34px; color:var(--muted); font-size:13px; }
-@media (max-width:800px) { .guru-shell { display:block; } .guru-sidebar { position:fixed; left:0; top:0; z-index:10; width:270px; transform:translateX(-102%); transition:transform .25s; } .guru-sidebar.open { transform:none; } .guru-mobile-toggle { display:inline-block; margin-bottom:16px; padding:9px 12px; border:0; border-radius:10px; background:var(--ink); color:#fff; font-weight:800; } .guru-main { padding:20px 16px 36px; } .guru-table { display:block; overflow-x:auto; } }
+@media (max-width:800px) { .guru-shell { display:block; } .guru-sidebar { position:fixed; left:0; top:0; z-index:10; width:270px; transform:translateX(-102%); transition:transform .25s; } .guru-sidebar.open { transform:none; } .guru-mobile-toggle { display:inline-block; margin-bottom:16px; padding:9px 12px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-weight:800; } .guru-main { padding:20px 16px 36px; } .guru-table { display:block; overflow-x:auto; } }
+
+/* Penyesuaian visual Mode Guru agar selaras dengan Mode Murid */
+.guru-main { background:#fff; }
+.guru-card, .guru-panel { background:#fff; border-color:#f1f2f4; }
+.guru-table th { background:#fff1e3; }
+.callout { background:#fff4e8; border-left-color:#f28c28; }
+.subnav a { background:#f28c28; }
+.subnav a:last-child { background:#e87512; }
+.guru-field input:focus, .guru-field textarea:focus, .guru-field select:focus {
+  outline:3px solid #f9c18f; outline-offset:1px; border-color:#f28c28;
+}
+
+/* TOMBOL NAVIGASI UTAMA */
+.subnav a,
+.guru-button,
+button.guru-button {
+  background: #F28C28;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.subnav a:hover,
+.guru-button:hover {
+  background: #E87512;
+  transform: translateY(-2px);
+}
+
+/* TOMBOL KEMBALI KE PILIH MODE */
+.guru-nav a.nav-back {
+  margin-top: 18px;
+  background: #DC3545;
+  color: #FFFFFF;
+  border-radius: 11px;
+  font-weight: 800;
+}
+
+.guru-nav a.nav-back:hover {
+  background: #B92B39;
+}
+
+/* MENU AKTIF */
+.guru-nav a.active {
+  background: #D96F0B;
+  color: #FFFFFF;
+}
+
+/* TOMBOL MENU MOBILE */
+.guru-mobile-toggle {
+  background: #F28C28;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 800;
+}
+

@@ -1,2 +1,86 @@
-@import url('../guru.css');
-.stage-card { min-height:145px; }
+
+/* BAB IV - MULTILITERASI */
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.stage-card {
+  background: #fff4e8;
+  border: 1px solid #ffe0c2;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.stage-card b {
+  color: #e87512;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.stage-card p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.guru-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.guru-table th,
+.guru-table td {
+  padding: 14px;
+  border-bottom: 1px solid #e8eaf0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.guru-table th {
+  background: #fff1e3;
+  color: #1f2a44;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.guru-list li {
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+.subnav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.subnav a {
+  display: inline-block;
+  padding: 12px 18px;
+  background: #f28c28;
+  color: white;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.subnav a:hover {
+  background: #d96f0b;
+}
+
+@media (max-width: 600px) {
+  .stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subnav {
+    flex-wrap: wrap;
+  }
+}

@@ -1,4 +1,31 @@
-@import url('../guru.css');
-.term-list { display:grid; gap:10px; }
-.term-list dt { color:var(--primary); font-weight:800; }
-.term-list dd { margin:0 0 8px; }
+
+.term-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.term-item {
+  padding: 20px;
+  background: #fff7ef;
+  border: 1px solid #ffe3c8;
+  border-radius: 16px;
+}
+
+.term-item h3 {
+  margin: 0 0 8px;
+  color: #e87512;
+  font-size: 18px;
+}
+
+.term-item p {
+  margin: 0;
+  line-height: 1.7;
+  color: #344054;
+}
+
+@media (max-width: 700px) {
+  .term-list {
+    grid-template-columns: 1fr;
+  }
+}
